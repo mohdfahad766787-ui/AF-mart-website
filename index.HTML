@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.F Mart — Daily Offers, Best Prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#F6F5EF;
+    --ink:#14231B;
+    --ink-soft:#4B5A52;
+    --forest:#0F4C3A;
+    --forest-dark:#0A3527;
+    --marigold:#FFB627;
+    --coral:#E8543E;
+    --line:#E4E1D6;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--forest);
+    color:#fff;
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 20px;max-width:1100px;margin:0 auto;
+  }
+  .logo{display:flex;flex-direction:column;line-height:1.1}
+  .logo strong{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.5px}
+  .logo span{font-size:.72rem;color:var(--marigold);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  nav{display:flex;align-items:center;gap:22px}
+  nav a{
+    font-size:.9rem;font-weight:600;text-decoration:none;color:#EDEAE0;
+    display:none;
+  }
+  .cart-btn{
+    position:relative;background:var(--marigold);color:var(--forest-dark);
+    padding:9px 14px;border-radius:999px;font-weight:700;font-size:.85rem;
+    display:flex;align-items:center;gap:6px;
+  }
+  .cart-count{
+    background:var(--coral);color:#fff;border-radius:999px;
+    font-size:.7rem;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px;
+  }
+  @media(min-width:720px){ nav a{display:inline} }
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:78vh;display:flex;align-items:flex-end;
+    background:url('https://i.ibb.co/nqFZ3y5n/happy-beautiful-couple-posing-with-shopping-bags-violet.jpg') center/cover no-repeat;
+  }
+  .hero::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(10,53,39,.15) 0%, rgba(10,53,39,.55) 65%, rgba(10,53,39,.88) 100%);
+  }
+  .hero-content{position:relative;z-index:2;padding:40px 20px 56px;max-width:1100px;margin:0 auto;width:100%;color:#fff}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--marigold);color:var(--forest-dark);
+    font-weight:700;font-size:.78rem;padding:7px 14px;border-radius:999px;transform:rotate(-2deg);
+    margin-bottom:18px;box-shadow:0 6px 16px rgba(0,0,0,.2);
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,7vw,3.6rem);font-weight:700;line-height:1.05;letter-spacing:-.5px;
+    max-width:12ch;
+  }
+  .hero h1 em{color:var(--marigold);font-style:normal}
+  .hero p{margin-top:14px;font-size:1.05rem;color:#E7E4D8;max-width:42ch}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;
+    padding:14px 26px;border-radius:999px;text-decoration:none;transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--marigold);color:var(--forest-dark);margin-top:26px}
+  .btn-outline{background:transparent;border:2px solid #fff;color:#fff}
+  .btn-forest{background:var(--forest);color:#fff}
+  .btn-block{width:100%;justify-content:center}
+
+  /* TICKER */
+  .ticker{
+    background:var(--marigold);color:var(--forest-dark);overflow:hidden;white-space:nowrap;
+    padding:10px 0;font-weight:700;font-size:.85rem;letter-spacing:.3px;
+    border-top:2px dashed var(--forest-dark);border-bottom:2px dashed var(--forest-dark);
+  }
+  .ticker-track{display:inline-block;animation:scroll 22s linear infinite}
+  .ticker-track span{margin:0 22px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){ .ticker-track{animation:none} }
+
+  /* SECTIONS */
+  section{padding:56px 0}
+  .section-head{margin-bottom:28px;text-align:center}
+  .eyebrow{color:var(--coral);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:1px}
+  .section-head h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-top:6px}
+  .section-head p{color:var(--ink-soft);margin-top:8px}
+
+  /* CAROUSEL */
+  .carousel-wrap{position:relative}
+  .carousel{
+    display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:6px 20px 20px;margin:0 -20px;
+    scrollbar-width:none;
+  }
+  .carousel::-webkit-scrollbar{display:none}
+  .card{
+    scroll-snap-align:start;flex:0 0 240px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 2px 10px rgba(20,35,27,.05);
+  }
+  .card-img{aspect-ratio:1/1;overflow:hidden;background:var(--bg-soft)}
+  .card-img img{width:100%;height:100%;object-fit:cover}
+  .card-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .card-body h3{font-size:1rem;font-weight:600;font-family:'Inter',sans-serif}
+  .price-tag{
+    position:relative;align-self:flex-start;background:var(--marigold);color:var(--forest-dark);
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;
+    padding:5px 14px 5px 22px;
+    clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);
+  }
+  .price-tag::before{
+    content:'';position:absolute;left:6px;top:50%;transform:translateY(-50%);
+    width:6px;height:6px;border-radius:50%;background:#fff;
+  }
+  .add-btn{
+    margin-top:auto;background:var(--forest);color:#fff;border-radius:10px;
+    padding:10px;font-weight:600;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .add-btn:hover{background:var(--forest-dark)}
+  .add-btn.added{background:var(--coral)}
+  .carousel-arrows{display:none;justify-content:center;gap:10px;margin-top:6px}
+  @media(min-width:720px){
+    .carousel-arrows{display:flex}
+  }
+  .arrow-btn{
+    width:38px;height:38px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);
+    font-size:1.1rem;font-weight:700;color:var(--forest)
+  }
+  .arrow-btn:hover{background:var(--marigold)}
+
+  /* FEATURES */
+  .features{background:var(--bg-soft)}
+  .feature-grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:680px){ .feature-grid{grid-template-columns:repeat(3,1fr)} }
+  .feature-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;
+  }
+  .feature-card .icon{font-size:1.7rem;margin-bottom:10px}
+  .feature-card h3{font-size:1.02rem;margin-bottom:6px}
+  .feature-card p{font-size:.88rem;color:var(--ink-soft)}
+
+  /* ORDER SECTION */
+  .order-grid{display:grid;gap:26px;grid-template-columns:1fr}
+  @media(min-width:800px){ .order-grid{grid-template-columns:1fr 1fr} }
+  .panel{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  }
+  .panel h3{font-size:1.05rem;margin-bottom:14px}
+  .cart-item{
+    display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .cart-item img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0}
+  .cart-item .info{flex:1;min-width:0}
+  .cart-item .info h4{font-size:.9rem;font-weight:600}
+  .cart-item .info span{font-size:.8rem;color:var(--ink-soft)}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{
+    width:26px;height:26px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);font-weight:700;
+  }
+  .qty button:hover{background:var(--marigold)}
+  .remove-btn{color:var(--coral);font-size:.78rem;font-weight:700;background:none;margin-left:8px}
+  .empty-cart{color:var(--ink-soft);font-size:.9rem;padding:18px 0;text-align:center}
+  .cart-total{display:flex;justify-content:space-between;font-weight:700;padding-top:14px;font-size:1.05rem}
+
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.9rem;
+    background:var(--bg-soft);
+  }
+  .field input:focus,.field textarea:focus{outline:2px solid var(--forest);background:#fff}
+  .field textarea{resize:vertical;min-height:70px}
+  .form-msg{font-size:.82rem;margin-top:10px;font-weight:600}
+  .form-msg.error{color:var(--coral)}
+  .form-msg.ok{color:var(--forest)}
+
+  /* FOOTER */
+  footer{background:var(--forest-dark);color:#EFEBDD;padding:44px 0 90px}
+  .footer-grid{display:grid;gap:24px;grid-template-columns:1fr}
+  @media(min-width:680px){ .footer-grid{grid-template-columns:1fr 1fr} }
+  footer h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:6px}
+  footer p{color:#C9C4AE;font-size:.9rem;margin-top:6px}
+  .footer-contacts{margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:.88rem}
+  .footer-contacts a{text-decoration:none;color:#EFEBDD}
+  footer .copyright{margin-top:30px;font-size:.78rem;color:#8FA096;text-align:center}
+
+  /* FLOATING WHATSAPP */
+  .wa-float{
+    position:fixed;bottom:20px;right:20px;z-index:60;
+    background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25);
+    animation:pulse 2.6s ease-in-out infinite;text-decoration:none;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  @media(prefers-reduced-motion:reduce){ .wa-float{animation:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <strong>A.F Mart</strong>
+      <span>Daily Offers, Best Prices</span>
+    </div>
+    <nav>
+      <a href="#products">Shop</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#order" class="cart-btn" aria-label="View cart">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🏷️ New Deals Every Day</span>
+    <h1>Everyday shopping, <em>everyday savings.</em></h1>
+    <p>Fresh stock, honest prices and a mart your whole neighbourhood trusts — that's A.F Mart.</p>
+    <a href="#products" class="btn btn-primary">Shop Now ↓</a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>🔥 TODAY'S OFFERS</span><span>•</span><span>🚚 SAME-DAY LOCAL DELIVERY</span><span>•</span>
+    <span>💰 BEST PRICES IN TOWN</span><span>•</span><span>🛍️ FRESH STOCK DAILY</span><span>•</span>
+    <span>🔥 TODAY'S OFFERS</span><span>•</span><span>🚚 SAME-DAY LOCAL DELIVERY</span><span>•</span>
+    <span>💰 BEST PRICES IN TOWN</span><span>•</span><span>🛍️ FRESH STOCK DAILY</span><span>•</span>
+  </div>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">This Week</span>
+      <h2>Popular picks, priced right</h2>
+      <p>Swipe through and add your favourites to the cart.</p>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel" id="carousel"></div>
+      <div class="carousel-arrows">
+        <button class="arrow-btn" id="prevBtn" aria-label="Scroll left">←</button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Scroll right">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">🏷️</div>
+        <h3>Daily Offers</h3>
+        <p>New deals on essentials every single day.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">💸</div>
+        <h3>Best Prices</h3>
+        <p>Straightforward pricing, no hidden markups.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🤝</div>
+        <h3>Trusted Locally</h3>
+        <p>Your neighbourhood mart, stocked and ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Almost There</span>
+      <h2>Review &amp; place your order</h2>
+      <p>Fill in your details — we'll confirm your order over WhatsApp.</p>
+    </div>
+    <div class="order-grid">
+      <div class="panel">
+        <h3>Your Cart</h3>
+        <div id="cartItems"><p class="empty-cart">Your cart is empty. Add something tasty from above 👆</p></div>
+        <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      </div>
+      <div class="panel">
+        <h3>Delivery Details</h3>
+        <form id="orderForm">
+          <div class="field">
+            <label for="custName">Full name</label>
+            <input type="text" id="custName" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone number</label>
+            <input type="tel" id="custPhone" placeholder="10-digit mobile number" required>
+          </div>
+          <div class="field">
+            <label for="custAddress">Delivery address</label>
+            <textarea id="custAddress" placeholder="House no, street, area, landmark" required></textarea>
+          </div>
+          <div class="field">
+            <label for="custNote">Notes (optional)</label>
+            <textarea id="custNote" placeholder="Any special instructions"></textarea>
+          </div>
+          <button type="submit" class="btn btn-forest btn-block">Place Order on WhatsApp ✅</button>
+          <p class="form-msg" id="formMsg"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>A.F Mart</h3>
+        <p>Daily Offers, Best Prices — your everyday local mart.</p>
+        <div class="footer-contacts">
+          <a href="mailto:Mohdfaahad786@gmail.com">✉️ Mohdfaahad786@gmail.com</a>
+          <a href="https://wa.me/918247878897" target="_blank" rel="noopener">📱 +91 82478 78897 (WhatsApp)</a>
+          <a href="https://wa.me/918247578897" target="_blank" rel="noopener">📱 +91 82475 78897 (WhatsApp)</a>
+        </div>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-contacts">
+          <a href="#products">Shop products</a>
+          <a href="#order">Place an order</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> A.F Mart. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918247878897" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.5 8.9 8.9 0 0 0 3.6 15.9L2.5 20.5l4.7-1.06a8.9 8.9 0 0 0 4.85 1.4h.01a8.9 8.9 0 0 0 8.9-8.86 8.83 8.83 0 0 0-2.86-6.66Zm-5.55 13.6h-.01a7.4 7.4 0 0 1-3.77-1.03l-.27-.16-2.8.63.6-2.72-.18-.28a7.4 7.4 0 0 1 6.44-11.3 7.35 7.35 0 0 1 7.36 7.36 7.4 7.4 0 0 1-7.37 7.5Zm4.04-5.53c-.22-.11-1.3-.64-1.5-.72-.2-.07-.35-.11-.5.11-.14.22-.57.72-.7.87-.13.14-.26.16-.48.05-.22-.11-.94-.35-1.8-1.12-.66-.6-1.11-1.33-1.24-1.55-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.4.11-.13.14-.22.22-.37.07-.14.04-.27-.02-.38-.07-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.14 0-.38.05-.58.27-.2.22-.76.74-.76 1.8 0 1.06.78 2.09.89 2.23.11.14 1.53 2.34 3.72 3.28.52.22.92.36 1.24.46.52.16.99.14 1.36.09.42-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.1-.2-.15-.42-.26Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const products = [
+    { id:1, name:'Daily Grocery Combo', price:499, img:'https://i.ibb.co/LdWxGrnx/Whats-App-Image-2026-08-16-at-10-54-34-PM.jpg' },
+    { id:2, name:'Fresh Pantry Pack', price:349, img:'https://i.ibb.co/3yHk9WZk/whatsapp-image-1.jpg' },
+    { id:3, name:'Family Essentials Box', price:799, img:'https://i.ibb.co/LdWxGrnx/Whats-App-Image-2026-08-16-at-10-54-34-PM.jpg' },
+    { id:4, name:'Weekly Saver Pack', price:599, img:'https://i.ibb.co/3yHk9WZk/whatsapp-image-1.jpg' },
+    { id:5, name:'Home Needs Bundle', price:449, img:'https://i.ibb.co/LdWxGrnx/Whats-App-Image-2026-08-16-at-10-54-34-PM.jpg' },
+    { id:6, name:'Everyday Basics Pack', price:299, img:'https://i.ibb.co/3yHk9WZk/whatsapp-image-1.jpg' },
+  ];
+
+  const cart = {}; // id -> qty
+
+  const carouselEl = document.getElementById('carousel');
+  carouselEl.innerHTML = products.map(p => `
+    <div class="card">
+      <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="card-body">
+        <h3>${p.name}</h3>
+        <span class="price-tag">₹${p.price}</span>
+        <button class="add-btn" data-id="${p.id}">Add to Cart 🛒</button>
+      </div>
+    </div>
+  `).join('');
+
+  carouselEl.addEventListener('click', e => {
+    const btn = e.target.closest('.add-btn');
+    if(!btn) return;
+    const id = Number(btn.dataset.id);
+    cart[id] = (cart[id] || 0) + 1;
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = 'Add to Cart 🛒'; btn.classList.remove('added'); }, 900);
+    renderCart();
+  });
+
+  // carousel arrows
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  prevBtn.addEventListener('click', () => carouselEl.scrollBy({left:-260, behavior:'smooth'}));
+  nextBtn.addEventListener('click', () => carouselEl.scrollBy({left:260, behavior:'smooth'}));
+
+  // gentle auto-scroll, pauses on interaction
+  let autoTimer;
+  function startAuto(){
+    autoTimer = setInterval(() => {
+      if(carouselEl.scrollLeft + carouselEl.clientWidth >= carouselEl.scrollWidth - 5){
+        carouselEl.scrollTo({left:0, behavior:'smooth'});
+      } else {
+        carouselEl.scrollBy({left:240, behavior:'smooth'});
+      }
+    }, 3200);
+  }
+  function stopAuto(){ clearInterval(autoTimer); }
+  startAuto();
+  ['mouseenter','touchstart','pointerdown'].forEach(evt => carouselEl.addEventListener(evt, stopAuto));
+  ['mouseleave','touchend'].forEach(evt => carouselEl.addEventListener(evt, startAuto));
+
+  function renderCart(){
+    const itemsWrap = document.getElementById('cartItems');
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+    const totalCount = ids.reduce((sum,id) => sum + cart[id], 0);
+    document.getElementById('cartCount').textContent = totalCount;
+
+    if(ids.length === 0){
+      itemsWrap.innerHTML = '<p class="empty-cart">Your cart is empty. Add something tasty from above 👆</p>';
+      document.getElementById('cartTotal').textContent = '₹0';
+      return;
+    }
+
+    let total = 0;
+    itemsWrap.innerHTML = ids.map(id => {
+      const p = products.find(x => x.id === Number(id));
+      const qty = cart[id];
+      total += p.price * qty;
+      return `
+        <div class="cart-item">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="info">
+            <h4>${p.name}</h4>
+            <span>₹${p.price} each</span>
+          </div>
+          <div class="qty">
+            <button data-action="dec" data-id="${p.id}" aria-label="Decrease quantity">−</button>
+            <span>${qty}</span>
+            <button data-action="inc" data-id="${p.id}" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="remove-btn" data-action="remove" data-id="${p.id}">Remove</button>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('cartTotal').textContent = '₹' + total;
+  }
+
+  document.getElementById('cartItems').addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+    if(action === 'inc') cart[id]++;
+    if(action === 'dec') { cart[id]--; if(cart[id] <= 0) delete cart[id]; }
+    if(action === 'remove') delete cart[id];
+    renderCart();
+  });
+
+  // order form -> WhatsApp
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const msgEl = document.getElementById('formMsg');
+    const ids = Object.keys(cart).filter(id => cart[id] > 0);
+
+    if(ids.length === 0){
+      msgEl.textContent = 'Your cart is empty — add a product before ordering.';
+      msgEl.className = 'form-msg error';
+      return;
+    }
+
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+
+    if(!name || !phone || !address){
+      msgEl.textContent = 'Please fill in your name, phone and address.';
+      msgEl.className = 'form-msg error';
+      return;
+    }
+    if(!/^\d{10}$/.test(phone.replace(/\D/g,''))){
+      msgEl.textContent = 'Please enter a valid 10-digit phone number.';
+      msgEl.className = 'form-msg error';
+      return;
+    }
+
+    let total = 0;
+    let lines = ids.map(id => {
+      const p = products.find(x => x.id === Number(id));
+      const qty = cart[id];
+      total += p.price * qty;
+      return `• ${p.name} x${qty} — ₹${p.price * qty}`;
+    }).join('%0A');
+
+    const message =
+      `*New Order — A.F Mart*%0A%0A` +
+      `${lines}%0A%0A` +
+      `*Total: ₹${total}*%0A%0A` +
+      `*Name:* ${name}%0A` +
+      `*Phone:* ${phone}%0A` +
+      `*Address:* ${address}` +
+      (note ? `%0A*Note:* ${note}` : '');
+
+    msgEl.textContent = 'Opening WhatsApp to confirm your order...';
+    msgEl.className = 'form-msg ok';
+
+    window.open(`https://wa.me/918247878897?text=${message}`, '_blank');
+  });
+</script>
+</body>
+</html>
